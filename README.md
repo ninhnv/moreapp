@@ -13,12 +13,14 @@ schema/apps.schema.json   rules for apps.json
 
 | What | URL |
 |---|---|
-| Catalog | `https://ninhnv.github.io/moreapp/apps.json` |
+| Catalog | `https://raw.githubusercontent.com/ninhnv/moreapp/refs/heads/main/apps.json` |
 | Catalog (mirror) | `https://cdn.jsdelivr.net/gh/ninhnv/moreapp@main/apps.json` |
-| Icon | `https://ninhnv.github.io/moreapp/icons/<id>.webp` |
-| Banner | `https://ninhnv.github.io/moreapp/banners/<id>.webp` |
+| Icon | `https://raw.githubusercontent.com/ninhnv/moreapp/refs/heads/main/icons/<id>.webp` |
+| Banner | `https://raw.githubusercontent.com/ninhnv/moreapp/refs/heads/main/banners/<id>.webp` |
 
-It is a plain HTTPS GET. No API key, no login. The files are static, so reads are cheap and fast.
+It is a plain HTTPS GET. No API key, no login. GitHub caches raw files for about 5 minutes, so a change can take that long to appear.
+
+Example icon: `https://raw.githubusercontent.com/ninhnv/moreapp/refs/heads/main/icons/com.garvin.cubeemu.webp`
 
 ## 2. The data format
 
@@ -74,7 +76,7 @@ Follow these steps in your own app, in any UI toolkit (Compose, XML views, Flutt
 
 Try the sources in this order and use the first one that works:
 
-1. `https://ninhnv.github.io/moreapp/apps.json`
+1. `https://raw.githubusercontent.com/ninhnv/moreapp/refs/heads/main/apps.json`
 2. `https://cdn.jsdelivr.net/gh/ninhnv/moreapp@main/apps.json`
 3. A copy of `apps.json` bundled in your app (`assets/apps.json`). This covers the first launch while offline.
 
