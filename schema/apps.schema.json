@@ -1,0 +1,31 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "required": ["schemaVersion", "updatedAt", "apps"],
+  "properties": {
+    "schemaVersion": {"type": "integer", "minimum": 1},
+    "updatedAt": {"type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"},
+    "apps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "platform", "versionName", "versionCode", "shortDesc", "desc"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^(com|ko)[.]garvin[.][a-z0-9_.]+$"},
+          "title": {"type": "string", "minLength": 1},
+          "platform": {"type": "string"},
+          "tier": {"enum": ["free", "gold", "max"]},
+          "featured": {"type": "boolean"},
+          "order": {"type": "integer"},
+          "hidden": {"type": "boolean"},
+          "versionName": {"type": "string"},
+          "versionCode": {"type": "integer", "minimum": 0},
+          "shortDesc": {"type": "string", "maxLength": 80},
+          "desc": {"type": "string", "maxLength": 1000},
+          "badge": {"type": "string"},
+          "hasBanner": {"type": "boolean"}
+        }
+      }
+    }
+  }
+}
